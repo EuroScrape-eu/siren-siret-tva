@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "siren-siret-tva"
+dynamic = ["version"]
+description = "Offline check of French SIREN, SIRET and FR VAT numbers: check digits, VAT key, La Poste and Monaco cases. Zero dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "EuroScrape" }]
+keywords = [
+    "siren",
+    "siret",
+    "tva",
+    "vat",
+    "france",
+    "french",
+    "luhn",
+    "validation",
+    "insee",
+    "vies",
+    "numero-tva",
+    "tva-intracommunautaire",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Natural Language :: French",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Office/Business :: Financial :: Accounting",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://euroscrape.com/tools/siren-to-vat"
+"Bulk VAT checker" = "https://euroscrape.com/tools/bulk-vat-checker"
+"Convertisseur SIREN TVA" = "https://euroscrape.com/fr/outils/siren-tva"
+Source = "https://github.com/EuroScrape-eu/siren-siret-tva"
+Issues = "https://github.com/EuroScrape-eu/siren-siret-tva/issues"
+
+[project.scripts]
+siren-siret-tva = "siren_siret_tva.__main__:main"
+
+[tool.hatch.version]
+path = "src/siren_siret_tva/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+# Only these files go into the source archive.
+include = ["/src", "/tests", "/README.md", "/LICENSE", "/pyproject.toml"]
+exclude = ["__pycache__", "*.pyc"]
+# 2.4 is the newest core metadata that every upload tool reads.
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/siren_siret_tva"]
+core-metadata-version = "2.4"

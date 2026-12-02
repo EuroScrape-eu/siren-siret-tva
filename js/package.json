@@ -1,0 +1,45 @@
+{
+  "name": "siren-siret-tva",
+  "version": "0.1.0",
+  "description": "Offline check of French SIREN, SIRET and FR VAT numbers: check digits, VAT key, La Poste and Monaco cases. Zero dependencies.",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "bin": {
+    "siren-siret-tva": "cli.js"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "cli.js"
+  ],
+  "scripts": {
+    "test": "node --test test/index.test.js"
+  },
+  "keywords": [
+    "siren",
+    "siret",
+    "tva",
+    "vat",
+    "france",
+    "french",
+    "luhn",
+    "validation",
+    "insee",
+    "vies",
+    "numero-tva",
+    "tva-intracommunautaire"
+  ],
+  "author": "EuroScrape (https://euroscrape.com)",
+  "license": "MIT",
+  "homepage": "https://euroscrape.com/tools/siren-to-vat",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EuroScrape-eu/siren-siret-tva.git",
+    "directory": "js"
+  },
+  "bugs": "https://github.com/EuroScrape-eu/siren-siret-tva/issues",
+  "engines": {
+    "node": ">=12"
+  },
+  "sideEffects": false
+}
